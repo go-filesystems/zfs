@@ -38,7 +38,7 @@ jobs:
       - name: fuzz every target (found by parsing, not listed)
         run: |
           set +e
-          go run github.com/go-fleettools/fuzzrun@v0.5.0 run --time 3m --jobs 2 --parallel 2 --logs fuzz-logs
+          "$(go -C "${{ github.workspace }}/tools/fuzzrun" tool -n github.com/go-fleettools/fuzzrun)" run --time 3m --jobs 2 --parallel 2 --logs fuzz-logs
           status=$?
           if [ "$status" -ge 2 ]; then
             echo "::error::fuzzrun could not run (exit $status)"
