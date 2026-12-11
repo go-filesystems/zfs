@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-        with: { go-version: '1.27.4' }
+        with: { go-version: '1.27.5' }
       # fuzzrun exits 2 when the run could not be made (no targets, go missing,
       # a toolchain it refuses): that is red. It exits 1 for a CRASH or for the
       # benign deadline flake: tolerated here, the summary names any crasher and
