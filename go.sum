@@ -14,8 +14,8 @@ github.com/go-encryptions/kdfbudget v0.1.0 h1:/1n/q+kjoBq3A5JCW/ORQ/nuTbFMn5H22D
 github.com/go-encryptions/kdfbudget v0.1.0/go.mod h1:8mdvU3fDl6oyWKcTBOSI6Ws+sxZBYOxSPc9i4bpDzS0=
 github.com/go-encryptions/zfscrypt v0.2.0 h1:pJ84ih7PB7A/Z+cI6zpVgiD/18nlTv0LanJ8n0Liu3s=
 github.com/go-encryptions/zfscrypt v0.2.0/go.mod h1:VyEZSmfWArcOlW8Y2R4iimM++S/lJExemC+ItEu5KeY=
-github.com/go-filesystems/inflight v0.7.0 h1:6ItsEp9YBYW8Kmj8h7FvuGkuaxZmY2+4iSqX8dT/Pdk=
-github.com/go-filesystems/inflight v0.7.0/go.mod h1:S8CMMqsFJit6z/rNukkiJ6Pyz1i7SNkXnyNZGmv6BEo=
+github.com/go-filesystems/inflight v0.8.3 h1:fEdwizYnQd2ifoQP6+z0oTddTkDKarD2Zmdafj6vEnE=
+github.com/go-filesystems/inflight v0.8.3/go.mod h1:S8CMMqsFJit6z/rNukkiJ6Pyz1i7SNkXnyNZGmv6BEo=
 github.com/go-filesystems/interface v0.6.0 h1:+7nA5FHgs/B03rZ9p81bkm0+6ew9fEntTFK8L5Uu6pk=
 github.com/go-filesystems/interface v0.6.0/go.mod h1:u9v8mvapNV8djzObwCECdyd2g6JBU6HNTR4EAqxOn6U=
 github.com/go-filesystems/kerneljudge v0.4.1 h1:sw9+05B0zD0PXiNCUZGOUcpepgEyJ0DcWC6IZcaDYJY=
