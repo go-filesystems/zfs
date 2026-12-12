@@ -64,11 +64,11 @@ func (p *parsedNVPair) stringValue() (string, error) {
 	if len(p.data) < 4 {
 		return "", fmt.Errorf("nvpair %q: string data too short", p.name)
 	}
-	n := int(binary.BigEndian.Uint32(p.data[:4]))
-	if 4+n > len(p.data) {
+	n := uint64(binary.BigEndian.Uint32(p.data[:4]))
+	if n > uint64(len(p.data)-4) {
 		return "", fmt.Errorf("nvpair %q: string length %d exceeds data %d", p.name, n, len(p.data)-4)
 	}
-	return string(p.data[4 : 4+n]), nil
+	return string(p.data[4 : 4+int(n)]), nil
 }
 
 // nvlistValue returns a decoded nested NVList for a DATA_TYPE_NVLIST

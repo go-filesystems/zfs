@@ -689,10 +689,7 @@ func (fs *zfsFS) readfileLocked(path string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if int(attrs.size) > len(data) {
-		return nil, fmt.Errorf("zfs: readfileLocked %q: SA size %d > data %d", path, attrs.size, len(data))
-	}
-	return data[:attrs.size], nil
+	return cutToSASize(data, uint64(attrs.size))
 }
 
 func (fs *zfsFS) readlinkLocked(path string) (string, error) {
@@ -716,8 +713,8 @@ func (fs *zfsFS) readlinkLocked(path string) (string, error) {
 		return "", err
 	}
 	attrs, err := fs.zplDS.readAttrs(objNum)
-	if err == nil && int(attrs.size) <= len(data) {
-		data = data[:attrs.size]
+	if err == nil {
+		data = trimToSASize(data, uint64(attrs.size))
 	}
 	return string(data), nil
 }

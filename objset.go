@@ -52,7 +52,10 @@ func openObjset(r io.ReaderAt, partOff int64, bp blkptr) (*objset, error) {
 	if len(data) < objsetHdrSize {
 		return nil, fmt.Errorf("zfs: objset block too small: %d bytes", len(data))
 	}
-	metaDnode, _ := parseDnode(data[objsetMetaDnodeOff : objsetMetaDnodeOff+dnodeMinSize])
+	metaDnode, err := parseDnode(data[objsetMetaDnodeOff : objsetMetaDnodeOff+dnodeMinSize])
+	if err != nil || metaDnode == nil {
+		return nil, fmt.Errorf("zfs: objset meta dnode: invalid (err=%v)", err)
+	}
 	// Read os_type (uint64 LE at offset 704).
 	osType := uint64(data[704]) | uint64(data[705])<<8 | uint64(data[706])<<16 | uint64(data[707])<<24 |
 		uint64(data[708])<<32 | uint64(data[709])<<40 | uint64(data[710])<<48 | uint64(data[711])<<56
