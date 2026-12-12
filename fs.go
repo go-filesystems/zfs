@@ -252,6 +252,15 @@ func (fs *zfsFS) ReadLink(path string) (string, error) {
 	return string(data), nil
 }
 
+// cutToSASize returns data[:size], or an error when the SA size exceeds the
+// data read (compared as uint64, see trimToSASize).
+func cutToSASize(data []byte, size uint64) ([]byte, error) {
+	if size > uint64(len(data)) {
+		return nil, fmt.Errorf("SA size %d > data %d", size, len(data))
+	}
+	return data[:size], nil
+}
+
 // trimToSASize truncates data to the SA-recorded size when that size fits.
 // The size is attacker-controlled: it is compared as uint64, never through
 // int (a value >= 2^63 would be negative there and panic the slice).
