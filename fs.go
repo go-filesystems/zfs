@@ -246,10 +246,20 @@ func (fs *zfsFS) ReadLink(path string) (string, error) {
 	}
 	// Trim to SA size
 	attrs, err := fs.zplDS.readAttrs(objNum)
-	if err == nil && int(attrs.size) <= len(data) {
-		data = data[:attrs.size]
+	if err == nil {
+		data = trimToSASize(data, uint64(attrs.size))
 	}
 	return string(data), nil
+}
+
+// trimToSASize truncates data to the SA-recorded size when that size fits.
+// The size is attacker-controlled: it is compared as uint64, never through
+// int (a value >= 2^63 would be negative there and panic the slice).
+func trimToSASize(data []byte, size uint64) []byte {
+	if size <= uint64(len(data)) {
+		return data[:size]
+	}
+	return data
 }
 
 // Symlink creates a symbolic link at linkPath whose target is the literal
@@ -1175,6 +1185,11 @@ func (fs *zfsFS) commitUberblock() error {
 	// self-checksum seeded with the slot's absolute offset.
 	nslots := uberblockRegionSize / uberblockSlotSize
 	slot := int(fs.curTxg % uint64(nslots))
+	// Barrier (vdev_label_sync_list order): every data and metadata block the
+	// new rootbp reaches must be durable before any uberblock names it.
+	if err := fs.f.Sync(); err != nil {
+		return fmt.Errorf("zfs: commitUberblock: sync data before uberblock: %w", err)
+	}
 	for label := 0; label < 2; label++ {
 		// Uberblock ring lives inside the leading label area, NOT in the
 		// data area — use labelOffset (raw partition start) here, not
@@ -1184,7 +1199,9 @@ func (fs *zfsFS) commitUberblock() error {
 		slotBuf := make([]byte, uberblockSlotSize)
 		copy(slotBuf, ub)
 		labelSelfChecksum(slotBuf, uint64(labelOff+int64(ubAt)))
-		fs.f.WriteAt(slotBuf, labelOff+int64(ubAt))
+		if _, err := fs.f.WriteAt(slotBuf, labelOff+int64(ubAt)); err != nil {
+			return fmt.Errorf("zfs: commitUberblock: write uberblock to label %d: %w", label, err)
+		}
 	}
 	return nil
 }

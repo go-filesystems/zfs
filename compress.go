@@ -60,11 +60,12 @@ func lz4Decompress(src []byte, dstSize int) ([]byte, error) {
 		return nil, fmt.Errorf("zfs: lz4: source too short")
 	}
 	// First 4 bytes: big-endian compressed blob size (excluding the header)
-	compSize := int(binary.BigEndian.Uint32(src[:4]))
-	if 4+compSize > len(src) {
+	// Compared as uint64: int(uint32) is negative on 32-bit targets.
+	compSize := uint64(binary.BigEndian.Uint32(src[:4]))
+	if compSize > uint64(len(src)-4) {
 		return nil, fmt.Errorf("zfs: lz4: compressed size %d exceeds buffer %d", compSize, len(src)-4)
 	}
-	return lz4DecodeBlock(src[4:4+compSize], dstSize)
+	return lz4DecodeBlock(src[4:4+int(compSize)], dstSize)
 }
 
 // lz4DecodeBlock decompresses a raw LZ4 block (no frame header) into exactly

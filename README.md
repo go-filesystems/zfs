@@ -31,6 +31,21 @@ create, inspect, and modify ZFS filesystems programmatically.
 | chmod / chown / chtimes | ✅ | `filesystem.MetadataSetter` (type-assert `FS`) |
 | Multi-vdev pools (mirror / raidz) | ✅ Read | `OpenFromDevices` — one backend per leaf in on-disk `vdev_tree.children` order; a missing raidz data leg is not yet reconstructed from parity |
 
+### Writer limitations
+
+- **Not copy-on-write.** The writer rewrites metadata blocks (dnodes, ZAPs)
+  in place, then writes a new uberblock; it does not allocate fresh blocks per
+  transaction group as OpenZFS does. A crash or I/O error in the middle of a
+  write can leave the pool inconsistent, and older txgs cannot be rolled back
+  to. Since v0.8.6 the commit flushes data before the uberblock is written and
+  returns the error of every uberblock write instead of ignoring it (the two
+  front-label copies are not flushed separately). Treat images written by this
+  driver as scratch images and keep a copy.
+- **Encrypted datasets: metadata is not authenticated.** Level-0 data blocks and
+  encrypted bonus buffers are AEAD-verified, but the objset MACs
+  (`os_portable_mac` / `os_local_mac`) and the indirect-block MACs are not
+  checked, so a party with write access to the disk can alter dnodes and block
+  pointers without the key being needed.
 
 ## Module
 
