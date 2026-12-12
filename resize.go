@@ -689,11 +689,7 @@ func (fs *zfsFS) readfileLocked(path string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	out, err := cutToSASize(data, uint64(attrs.size))
-	if err != nil {
-		return nil, fmt.Errorf("zfs: readfileLocked %q: %w", path, err)
-	}
-	return out, nil
+	return cutToSASize(data, uint64(attrs.size))
 }
 
 func (fs *zfsFS) readlinkLocked(path string) (string, error) {
