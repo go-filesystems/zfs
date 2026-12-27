@@ -5,14 +5,14 @@ go 1.27.4
 require (
 	github.com/go-compressions/blake3 v0.7.2
 	github.com/go-compressions/edonr v0.3.2
-	github.com/go-compressions/lz4 v0.7.0
+	github.com/go-compressions/lz4 v0.8.0
 	github.com/go-compressions/skein v0.1.0
 	github.com/go-encryptions/zfscrypt v0.3.1
 	github.com/go-filesystems/inflight v0.8.3
 	github.com/go-filesystems/interface v0.6.0
 	github.com/go-filesystems/kerneljudge v0.4.1
 	github.com/go-simd/adler32 v0.3.0
-	github.com/go-volumes/gpt v0.3.1
+	github.com/go-volumes/gpt v0.5.0
 	github.com/go-volumes/safeio v0.1.1
 	github.com/klauspost/compress v1.21.0
 )
